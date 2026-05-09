@@ -235,6 +235,20 @@ namespace ShareX.UploadersLib
             txtVgymeUserKey.Text = Config.VgymeUserKey;
 
             #endregion vgy.me
+
+            #region voided.host
+
+            txtVoidedHostUploadKey.Text = Config.VoidedHostUploadKey ?? "";
+            bool guestKeyOk = VoidedHostUploader.IsGuestUploadKeyConfigured();
+            if (!guestKeyOk && Config.VoidedHostUseGuest)
+            {
+                Config.VoidedHostUseGuest = false;
+            }
+
+            cbVoidedHostUseGuest.Checked = guestKeyOk && Config.VoidedHostUseGuest;
+            UpdateVoidedHostControlsForGuestMode();
+
+            #endregion voided.host
         }
 
         private void LoadTextUploaderSettings()
@@ -971,6 +985,58 @@ namespace ShareX.UploadersLib
         }
 
         #endregion vgy.me
+
+        #region voided.host
+
+        private void UpdateVoidedHostControlsForGuestMode()
+        {
+            bool guestKeyOk = VoidedHostUploader.IsGuestUploadKeyConfigured();
+            cbVoidedHostUseGuest.Enabled = guestKeyOk;
+            ttHelpTip.SetToolTip(cbVoidedHostUseGuest, guestKeyOk
+                ? "Screenshots, text pastes, and files uploaded to voided.host use the shared guest account instead of your personal upload key."
+                : "This build does not ship a guest upload key, so guest mode is unavailable. Paste your personal key below. (Developers: set VoidedHostUploader.GuestUploadApiKey in VoidedHostUploader.cs to enable it.)");
+
+            bool guest = guestKeyOk && cbVoidedHostUseGuest.Checked;
+            lblVoidedHostUploadKey.Enabled = !guest;
+            txtVoidedHostUploadKey.Enabled = !guest;
+            llVoidedHostManageKeys.Enabled = !guest;
+
+            if (!guestKeyOk)
+            {
+                lblVoidedHostKeyHelp.Text = "These settings apply when voided.host is your image, text paste, or file destination. Guest upload is not available in this build (no guest key is bundled); paste your personal upload key below, or use Create account to get one.";
+            }
+            else if (guest)
+            {
+                lblVoidedHostKeyHelp.Text = "Guest mode routes screenshots, text pastes, and files through voided.host's shared account—fine for quick one-offs. For your own uploads and steadier limits, turn this off and paste your upload key.";
+            }
+            else
+            {
+                lblVoidedHostKeyHelp.Text = "Already have an account? Open the link below on voided.host, copy your personal upload key, and paste it here. One key applies to screenshots, pastes, and files. If uploads stop working, open the same page again and paste the newest key.";
+            }
+        }
+
+        private void btnVoidedHostRegister_Click(object sender, EventArgs e)
+        {
+            URLHelpers.OpenURL(VoidedHostUploader.ShareXSetupRegisterUrl);
+        }
+
+        private void cbVoidedHostUseGuest_CheckedChanged(object sender, EventArgs e)
+        {
+            Config.VoidedHostUseGuest = cbVoidedHostUseGuest.Checked;
+            UpdateVoidedHostControlsForGuestMode();
+        }
+
+        private void txtVoidedHostUploadKey_TextChanged(object sender, EventArgs e)
+        {
+            Config.VoidedHostUploadKey = txtVoidedHostUploadKey.Text;
+        }
+
+        private void llVoidedHostManageKeys_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            URLHelpers.OpenURL(VoidedHostUploader.UploadKeySettingsUrl);
+        }
+
+        #endregion voided.host
 
         #endregion Image uploaders
 

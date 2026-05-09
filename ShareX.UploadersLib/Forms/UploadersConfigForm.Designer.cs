@@ -572,6 +572,14 @@ namespace ShareX.UploadersLib
             llVgymeAccountDetailsPage = new System.Windows.Forms.LinkLabel();
             txtVgymeUserKey = new System.Windows.Forms.TextBox();
             lvlVgymeUserKey = new System.Windows.Forms.Label();
+            tpVoidedHost = new System.Windows.Forms.TabPage();
+            cbVoidedHostUseGuest = new System.Windows.Forms.CheckBox();
+            btnVoidedHostRegister = new System.Windows.Forms.Button();
+            gbVoidedHostUploadKey = new System.Windows.Forms.GroupBox();
+            lblVoidedHostKeyHelp = new System.Windows.Forms.Label();
+            lblVoidedHostUploadKey = new System.Windows.Forms.Label();
+            txtVoidedHostUploadKey = new System.Windows.Forms.TextBox();
+            llVoidedHostManageKeys = new System.Windows.Forms.LinkLabel();
             tcUploaders = new System.Windows.Forms.TabControl();
             tttvMain = new ShareX.HelpersLib.TabToTreeView();
             actRapidShareAccountType = new AccountTypeControl();
@@ -649,6 +657,8 @@ namespace ShareX.UploadersLib
             gbPhotobucketUserAccount.SuspendLayout();
             tpChevereto.SuspendLayout();
             tpVgyme.SuspendLayout();
+            tpVoidedHost.SuspendLayout();
+            gbVoidedHostUploadKey.SuspendLayout();
             tcUploaders.SuspendLayout();
             SuspendLayout();
             // 
@@ -4365,8 +4375,115 @@ namespace ShareX.UploadersLib
             resources.ApplyResources(lvlVgymeUserKey, "lvlVgymeUserKey");
             lvlVgymeUserKey.Name = "lvlVgymeUserKey";
             // 
+            // tpVoidedHost
+            // 
+            tpVoidedHost.BackColor = System.Drawing.SystemColors.Window;
+            tpVoidedHost.Controls.Add(gbVoidedHostUploadKey);
+            tpVoidedHost.Name = "tpVoidedHost";
+            tpVoidedHost.Padding = new System.Windows.Forms.Padding(3);
+            tpVoidedHost.TabIndex = 0;
+            tpVoidedHost.Text = "voided.host";
+            tpVoidedHost.UseVisualStyleBackColor = false;
+            // 
+            // gbVoidedHostUploadKey
+            // 
+            gbVoidedHostUploadKey.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
+            gbVoidedHostUploadKey.Controls.Add(llVoidedHostManageKeys);
+            gbVoidedHostUploadKey.Controls.Add(txtVoidedHostUploadKey);
+            gbVoidedHostUploadKey.Controls.Add(lblVoidedHostUploadKey);
+            gbVoidedHostUploadKey.Controls.Add(lblVoidedHostKeyHelp);
+            gbVoidedHostUploadKey.Controls.Add(cbVoidedHostUseGuest);
+            gbVoidedHostUploadKey.Controls.Add(btnVoidedHostRegister);
+            gbVoidedHostUploadKey.Location = new System.Drawing.Point(10, 8);
+            gbVoidedHostUploadKey.Margin = new System.Windows.Forms.Padding(3, 3, 3, 6);
+            gbVoidedHostUploadKey.MinimumSize = new System.Drawing.Size(400, 268);
+            gbVoidedHostUploadKey.Name = "gbVoidedHostUploadKey";
+            gbVoidedHostUploadKey.Padding = new System.Windows.Forms.Padding(3);
+            gbVoidedHostUploadKey.TabIndex = 0;
+            gbVoidedHostUploadKey.TabStop = false;
+            gbVoidedHostUploadKey.Text = "voided.host - Screenshots, pastes, and files";
+            // 
+            // btnVoidedHostRegister
+            // 
+            btnVoidedHostRegister.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
+            btnVoidedHostRegister.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            btnVoidedHostRegister.Location = new System.Drawing.Point(9, 22);
+            btnVoidedHostRegister.Name = "btnVoidedHostRegister";
+            btnVoidedHostRegister.Size = new System.Drawing.Size(765, 31);
+            btnVoidedHostRegister.TabIndex = 0;
+            btnVoidedHostRegister.Text = "Create account and set up ShareX";
+            btnVoidedHostRegister.UseVisualStyleBackColor = true;
+            btnVoidedHostRegister.Click += btnVoidedHostRegister_Click;
+            // 
+            // cbVoidedHostUseGuest
+            // 
+            cbVoidedHostUseGuest.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
+            cbVoidedHostUseGuest.AutoSize = true;
+            cbVoidedHostUseGuest.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            cbVoidedHostUseGuest.Location = new System.Drawing.Point(9, 61);
+            cbVoidedHostUseGuest.Name = "cbVoidedHostUseGuest";
+            cbVoidedHostUseGuest.Size = new System.Drawing.Size(265, 19);
+            cbVoidedHostUseGuest.TabIndex = 1;
+            cbVoidedHostUseGuest.Text = "Upload as a guest (no personal account)";
+            cbVoidedHostUseGuest.UseVisualStyleBackColor = true;
+            cbVoidedHostUseGuest.CheckedChanged += cbVoidedHostUseGuest_CheckedChanged;
+            // 
+            // lblVoidedHostKeyHelp
+            // 
+            lblVoidedHostKeyHelp.AutoSize = false;
+            lblVoidedHostKeyHelp.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
+            lblVoidedHostKeyHelp.Location = new System.Drawing.Point(9, 87);
+            lblVoidedHostKeyHelp.Margin = new System.Windows.Forms.Padding(3, 0, 15, 0);
+            lblVoidedHostKeyHelp.Name = "lblVoidedHostKeyHelp";
+            lblVoidedHostKeyHelp.Size = new System.Drawing.Size(765, 58);
+            lblVoidedHostKeyHelp.TabIndex = 2;
+            lblVoidedHostKeyHelp.Text = "Use voided.host for screenshots, text pastes, or files—all share this key here. Already have an account? Open the link below, copy your upload key, and paste it.";
+            // 
+            // lblVoidedHostUploadKey
+            // 
+            lblVoidedHostUploadKey.AutoSize = true;
+            lblVoidedHostUploadKey.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            lblVoidedHostUploadKey.Location = new System.Drawing.Point(9, 154);
+            lblVoidedHostUploadKey.Name = "lblVoidedHostUploadKey";
+            lblVoidedHostUploadKey.Size = new System.Drawing.Size(98, 15);
+            lblVoidedHostUploadKey.TabIndex = 3;
+            lblVoidedHostUploadKey.Text = "Your upload key:";
+            // 
+            // txtVoidedHostUploadKey
+            // 
+            txtVoidedHostUploadKey.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
+            txtVoidedHostUploadKey.Location = new System.Drawing.Point(9, 173);
+            txtVoidedHostUploadKey.Margin = new System.Windows.Forms.Padding(9, 3, 9, 3);
+            txtVoidedHostUploadKey.Name = "txtVoidedHostUploadKey";
+            txtVoidedHostUploadKey.Size = new System.Drawing.Size(765, 23);
+            txtVoidedHostUploadKey.TabIndex = 4;
+            txtVoidedHostUploadKey.UseSystemPasswordChar = true;
+            txtVoidedHostUploadKey.TextChanged += txtVoidedHostUploadKey_TextChanged;
+            // 
+            // llVoidedHostManageKeys
+            // 
+            llVoidedHostManageKeys.ActiveLinkColor = System.Drawing.Color.DeepSkyBlue;
+            llVoidedHostManageKeys.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
+            llVoidedHostManageKeys.AutoEllipsis = true;
+            llVoidedHostManageKeys.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            llVoidedHostManageKeys.LinkColor = System.Drawing.Color.DeepSkyBlue;
+            llVoidedHostManageKeys.Location = new System.Drawing.Point(9, 204);
+            llVoidedHostManageKeys.Name = "llVoidedHostManageKeys";
+            llVoidedHostManageKeys.Size = new System.Drawing.Size(765, 34);
+            llVoidedHostManageKeys.TabIndex = 5;
+            llVoidedHostManageKeys.TabStop = true;
+            llVoidedHostManageKeys.Text = "Where do I find my upload key? (opens voided.host)";
+            llVoidedHostManageKeys.LinkClicked += llVoidedHostManageKeys_LinkClicked;
+            // 
             // tcUploaders
             // 
+            tcUploaders.Controls.Add(tpVoidedHost);
             tcUploaders.Controls.Add(tpImageUploaders);
             tcUploaders.Controls.Add(tpTextUploaders);
             tcUploaders.Controls.Add(tpFileUploaders);
@@ -4535,6 +4652,10 @@ namespace ShareX.UploadersLib
             tpChevereto.PerformLayout();
             tpVgyme.ResumeLayout(false);
             tpVgyme.PerformLayout();
+            gbVoidedHostUploadKey.ResumeLayout(false);
+            gbVoidedHostUploadKey.PerformLayout();
+            tpVoidedHost.ResumeLayout(false);
+            tpVoidedHost.PerformLayout();
             tcUploaders.ResumeLayout(false);
             ResumeLayout(false);
 
@@ -4815,6 +4936,14 @@ namespace ShareX.UploadersLib
         internal System.Windows.Forms.TabPage tpPhotobucket;
         internal System.Windows.Forms.TabPage tpChevereto;
         internal System.Windows.Forms.TabPage tpVgyme;
+        internal System.Windows.Forms.TabPage tpVoidedHost;
+        private System.Windows.Forms.GroupBox gbVoidedHostUploadKey;
+        private System.Windows.Forms.Button btnVoidedHostRegister;
+        private System.Windows.Forms.CheckBox cbVoidedHostUseGuest;
+        private System.Windows.Forms.Label lblVoidedHostKeyHelp;
+        private System.Windows.Forms.Label lblVoidedHostUploadKey;
+        private System.Windows.Forms.TextBox txtVoidedHostUploadKey;
+        private System.Windows.Forms.LinkLabel llVoidedHostManageKeys;
         internal System.Windows.Forms.TabPage tpPastebin;
         internal System.Windows.Forms.TabPage tpPaste_ee;
         internal System.Windows.Forms.TabPage tpGist;
