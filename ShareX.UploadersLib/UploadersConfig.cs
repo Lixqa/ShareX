@@ -83,6 +83,15 @@ namespace ShareX.UploadersLib
 
         #endregion vgy.me
 
+        #region voided.host
+
+        [JsonEncrypt]
+        public string VoidedHostUploadKey { get; set; } = "";
+
+        public bool VoidedHostUseGuest { get; set; } = true;
+
+        #endregion voided.host
+
         #endregion Image uploaders
 
         #region Text uploaders

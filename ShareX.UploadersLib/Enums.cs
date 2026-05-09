@@ -43,6 +43,8 @@ namespace ShareX.UploadersLib
         Chevereto,
         [Description("vgy.me")]
         Vgyme,
+        [Description("voided.host")]
+        VoidedHost,
         CustomImageUploader, // Localized
         FileUploader // Localized
     }
@@ -70,6 +72,8 @@ namespace ShareX.UploadersLib
         Pastie,
         [Description("PrivateBin")]
         PrivateBin,
+        [Description("voided.host")]
+        VoidedHost,
         CustomTextUploader, // Localized
         FileUploader // Localized
     }
@@ -129,6 +133,8 @@ namespace ShareX.UploadersLib
         YouTube,
         [Description("Vault.ooo")]
         Vault_ooo,
+        [Description("voided.host")]
+        VoidedHost,
         SharedFolder, // Localized
         Email, // Localized
         CustomFileUploader // Localized

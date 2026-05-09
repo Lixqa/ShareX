@@ -1003,6 +1003,16 @@ namespace ShareX.UploadersLib.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Icon similar to (Icon).
         /// </summary>
+        internal static System.Drawing.Icon VoidedHost {
+            get {
+                object obj = ResourceManager.GetObject("VoidedHost", resourceCulture);
+                return ((System.Drawing.Icon)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Icon similar to (Icon).
+        /// </summary>
         internal static System.Drawing.Icon Yourls {
             get {
                 object obj = ResourceManager.GetObject("Yourls", resourceCulture);
